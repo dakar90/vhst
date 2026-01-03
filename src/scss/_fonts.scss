@@ -1,0 +1,23 @@
+// Миксин для подключения шрифтов
+@mixin font-face($font-family, $file-path, $weight: 400, $style: normal) {
+    @font-face {
+        font-family: $font-family;
+        font-style: $style;
+        font-weight: $weight;
+        font-display: swap; // Важно для быстрой отрисовки текста (LCP)
+        // Путь строится относительно этого файла. 
+        // Если fonts лежит в src/fonts, а scss в src/scss, то путь "../fonts/..."
+        src: url("../fonts/#{$file-path}.woff2") format("woff2");
+    }
+}
+
+// --- ПОДКЛЮЧЕНИЕ ШРИФТОВ НИЖЕ ---
+
+// Пример: подключаем Roboto Regular (400)
+// 1 аргумент: Имя, которое будем использовать в CSS
+// 2 аргумент: Имя файла в папке src/fonts (без расширения)
+// 3 аргумент: Жирность
+@include font-face("Roboto", "Roboto-Regular", 400);
+
+// Пример: подключаем Roboto Bold (700)
+@include font-face("Roboto", "Roboto-Bold", 700);

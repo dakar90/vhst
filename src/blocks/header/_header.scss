@@ -1,0 +1,29 @@
+// src/blocks/header/_header.scss
+.header {
+    background-color: #fff;
+    padding: 20px 0;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__link {
+        color: black;
+        text-decoration: none;
+        
+        // Pseudo-class (состояние)
+        &:hover {
+            color: blue;
+        }
+    }
+
+    // Modifier (Модификатор)
+    &__btn {
+        background: gray;
+        
+        &--active {
+            background: green;
+        }
+    }
+}
